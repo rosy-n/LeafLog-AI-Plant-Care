@@ -15,6 +15,11 @@
 
 **2026-09-11 22:37 KST AWS 전환 완료.** 앱은 AWS API만 사용한다. 실제 주소·접속값은 팀 공지와 비공개 운영 기록 참고.
 
+> **2026-12-09 학교 PC 반납 완료.** 학교 worker·WSL·PostgreSQL·Tailscale·OpenSSH·원격 데스크톱을 모두 제거하고 Windows를 원상복구했다(절차 요약: [`ops/school-gpu/README.md`](../ops/school-gpu/README.md) 맨 위).
+> 그 결과 **캐릭터 생성·식물 상담·사진 진단은 중지 상태**다. EC2 `api.env`의 `CHARACTER_GENERATION_ENABLED=false`이고, `AI_WORKER_URL`이 가리키던 학교 worker는 더 이상 없다.
+> AI 실행 위치(새 GPU)는 미정이다. 새 worker를 붙일 때는 9절을 참고하되 학교 전용 값(Tailscale 18010, Roles Anywhere 인증서, `leaflog-gpu` 경로)은 새로 정한다.
+> 아래 표의 "학교 PC"·"옛 학교 API"·"재부팅" 행은 반납 전 기록이다.
+
 | 항목 | 운영 상태 |
 |---|---|
 | 코드 | API·학교 worker 모두 `develop`의 같은 커밋을 배포. 배포는 커밋을 EC2 실행 폴더와 학교 worker 폴더에 동기화한 뒤 API → worker 순서로 재시작 |
@@ -22,11 +27,11 @@
 | Qdrant | 컨테이너 `leaflog-qdrant`, EC2 내부 `127.0.0.1:6333`, 진단 참고 사례 191건 |
 | RDS | 운영 DB `leaflog` (9/11 학교 최종 덤프 복원, 원본 건수 일치). 리허설 DB는 9/12 최종 백업 후 정리 |
 | S3 | 이전 사진·캐릭터 `leaflog/migrated/`, 새 캐릭터 `leaflog/characters/`, 일지 `leaflog/diary/`, 진단 사진 `diagnosis/`, 진단 참고 이미지 `rag-reference/<id>.jpg` |
-| 학교 PC | 서비스 `leaflog-ai-worker`, 설정 `/etc/leaflog/worker.env`. Windows Tailscale 18010 → WSL 8010. SQS는 IAM Roles Anywhere(인증서 2026-12-31 만료, 12월 초 갱신 협의) |
-| 옛 학교 API | 학교 PC의 `leaflog-api`는 중지·자동시작 해제. 다시 켜면 옛 DB에 기록되므로 켜지 않음 |
+| 학교 PC | **2026-12-09 반납·제거.** (반납 전: 서비스 `leaflog-ai-worker`, 설정 `/etc/leaflog/worker.env`, Windows Tailscale 18010 → WSL 8010, SQS는 IAM Roles Anywhere — 인증서는 갱신하지 않고 폐기) |
+| 옛 학교 API | 학교 PC와 함께 제거. 옛 학교 DB는 최종 덤프를 비공개 보관 |
 | HTTPS | 6일짜리 공인 IP 인증서, `leaflog-certbot-renew.timer`가 4시간마다 자동 갱신. 9/12 실제 갱신·Nginx 재적용 확인 |
 | 사진 형식 | 진단·캐릭터 생성 모두 JPG·PNG·WebP·HEIC. 서버가 모델 입력을 JPEG로 변환 |
-| 재부팅 | EC2 재부팅 후 전 서비스 자동 복구 확인. 학교 PC 재부팅 복구는 현장 시험 필요(18010 포트 전달 재확인) |
+| 재부팅 | EC2 재부팅 후 전 서비스 자동 복구 확인 |
 
 **팀원 필수:** `apps/mobile/.env.local`에 `EXPO_PUBLIC_API_BASE_URL=https://<AWS API 주소>`. 없으면 앱이 개발 PC의 로컬 API로 붙어 옛 학교 DB에 기록된다(9/8~9/9 식물 17~19가 이렇게 생김).
 

@@ -1,5 +1,16 @@
 # 학교 PC GPU 런타임
 
+> **운영 종료 (2026-12-09 학교 PC 반납).** 이 디렉터리는 보관용 기록이다. 학교 PC에는 더 이상 접속할 수 없고, 아래 서비스와 경로는 모두 제거됐다.
+> 새 GPU 장비에 같은 구성을 만들 때 참고만 한다.
+>
+> 반납 때 정리한 것:
+> - WSL 안: worker·Forge·Ollama·옛 API 서비스 중지, Roles Anywhere 인증서·키 shred, Ubuntu 배포판 unregister
+> - Windows: 예약 작업 `LeafLog WSL GPU Runtime`, portproxy 18010, LeafLog 방화벽 규칙, PostgreSQL 18, WSL 기능, `.wslconfig`, OpenSSH Server와 SSH 방화벽 규칙, Tailscale, Chrome 원격 데스크톱, 팀이 만든 계정 삭제
+> - 전원 설정 기본값 복원, `admin` 비밀번호 학교 원래 값으로 원복
+>
+> 보관한 것(팀 비공개 보관, 저장소에 올리지 않음): LoRA `plantpet_sprite_lora_v2`(SHA-256이 `ai/character-generation/ARTIFACTS.md`와 일치), 옛 학교 DB 최종 덤프, worker 설정·서비스 파일, 작업 폴더 묶음(진단 RAG 라벨·임베딩 포함).
+> SDXL 베이스·VAE·ControlNet은 공개 모델이라 버렸다. 해시는 `ARTIFACTS.md` 참고.
+
 학교 PC의 RTX 3060 12GB를 Ollama와 SDXL Forge가 번갈아 사용하도록 구성한다. 두 모델을 동시에 GPU에 올리지 않는 것이 전제다.
 
 ## 기본 동작
