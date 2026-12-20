@@ -108,14 +108,17 @@
 
 ### ③ 정원 홈 — 오늘 돌볼 식물이 먼저
 
-<p align="center"><img src="docs/images/readme/home-weather.png" alt="날씨에 따라 바뀌는 정원 배경: 맑음, 흐림, 비, 눈" width="720"></p>
-<p align="center"><sub>실시간 날씨에 따른 정원 배경 — 맑음 · 흐림 · 비 · 눈</sub></p>
+실시간 날씨에 따라 홈 배경이 바뀝니다.
+
+| 맑음 | 흐림 | 비 | 눈 |
+| :-: | :-: | :-: | :-: |
+| <img src="docs/images/readme/weather-sunny.jpg" width="180"> | <img src="docs/images/readme/weather-cloudy.jpg" width="180"> | <img src="docs/images/readme/weather-rain.jpg" width="180"> | <img src="docs/images/readme/weather-snow.jpg" width="180"> |
 
 <table><tr>
 <td width="250" align="center"><img src="docs/images/readme/garden-list.jpg" width="220"></td>
 <td>
 
-- 사용자 지역의 **실시간 날씨에 따라 정원 배경**이 바뀌고, **대기질 4단계는 도트 화분 아이콘**으로 표시합니다 (기상청 · 에어코리아, 15분 캐시).
+- 사용자 지역의 **실시간 날씨에 따라 홈 배경**이 바뀌고, **대기질 4단계는 도트 화분 아이콘**으로 표시합니다 (기상청 · 에어코리아, 15분 캐시).
 - 캐릭터는 정원을 돌아다니며 거리에 따라 크기가 달라져 원근감을 줍니다. **물이 필요한 식물과 즐겨찾는 식물**을 앞쪽에 배치합니다.
 - 정원 목록에서는 식물마다 애정도와 물주기가 지난 날짜를 한눈에 봅니다.
 
@@ -139,16 +142,14 @@
 
 ### ⑤ 페르소나 대화 — 내 식물의 성격으로 말하는 캐릭터
 
-<table><tr>
-<td width="250" align="center"><img src="docs/images/readme/persona-chat.jpg" width="220"></td>
-<td>
+| 개체 화면 말풍선 | 대화 — "뭐하고 있었어?" | 대화 — "나 할 일이 너무 많아" |
+| :-: | :-: | :-: |
+| <img src="docs/images/readme/character-bubble.jpg" width="220"> | <img src="docs/images/readme/persona-chat.jpg" width="220"> | <img src="docs/images/readme/persona-chat-2.jpg" width="220"> |
 
-- **햇살형 · 새침형 · 느긋형 · 소심형 · 현자형 · 장난꾸러기형 · 성실형 · 몽상가형** 중 하나를 고릅니다.
+- **햇살형 · 새침형 · 느긋형 · 소심형 · 현자형 · 장난꾸러기형 · 성실형 · 몽상가형** 중 하나를 고릅니다. 위 대화는 감성적이고 조용한 **몽상가형** 캐릭터 '스파'입니다.
 - 캐릭터는 정해진 말투로 대화하면서 **오늘 날씨, 대기질, 다음 물주기까지 남은 일수**를 반영합니다.
+- 개체 화면의 말풍선은 LLM을 부르지 않고 성격별로 미리 쓴 대사에서 골라 보여 줘서, 기다림 없이 캐릭터의 성격이 드러납니다.
 - 병해충 질문에는 원인을 단정하지 않고 상담 탭으로 안내합니다.
-
-</td>
-</tr></table>
 
 같은 캐릭터라도 고른 성격에 따라 첫 대사가 달라집니다.
 
@@ -159,7 +160,7 @@
 ### ⑥ 병해충 상담 — 답변의 근거를 직접 확인
 
 <table><tr>
-<td width="400" align="center"><img src="docs/images/readme/consult-input.jpg" width="180"> <img src="docs/images/readme/consult-rag-result.jpg" width="180"></td>
+<td width="400" align="center"><img src="docs/images/readme/consult-answer.jpg" width="180"> <img src="docs/images/readme/consult-rag-result.jpg" width="180"></td>
 <td>
 
 - 잎 사진과 질문을 보내고 증상 부위를 고르면, **유사한 병해충 사례를 검색(Visual RAG)** 해 가능한 원인 2~3가지와 확인할 점, 조치를 안내합니다.
