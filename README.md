@@ -96,7 +96,7 @@
 ### ② 도트 캐릭터 생성 — 내 식물을 닮은 후보 3개
 
 <table><tr>
-<td width="440" align="center"><img src="docs/images/readme/register-character-candidates.jpg" width="420"></td>
+<td width="440" align="center"><img src="docs/images/readme/register-character-candidates.png" width="420"></td>
 <td>
 
 - **SDXL + ControlNet Canny + LoRA**로 사진 속 잎과 화분의 윤곽을 유지한 도트 캐릭터를 만듭니다.
@@ -108,7 +108,7 @@
 
 ### ③ 정원 홈 — 오늘 돌볼 식물이 먼저
 
-<p align="center"><img src="docs/images/readme/home-weather.jpg" alt="날씨에 따라 바뀌는 정원 배경: 맑음, 흐림, 비, 눈" width="720"></p>
+<p align="center"><img src="docs/images/readme/home-weather.png" alt="날씨에 따라 바뀌는 정원 배경: 맑음, 흐림, 비, 눈" width="720"></p>
 <p align="center"><sub>실시간 날씨에 따른 정원 배경 — 맑음 · 흐림 · 비 · 눈</sub></p>
 
 <table><tr>
@@ -119,7 +119,7 @@
 - 캐릭터는 정원을 돌아다니며 거리에 따라 크기가 달라져 원근감을 줍니다. **물이 필요한 식물과 즐겨찾는 식물**을 앞쪽에 배치합니다.
 - 정원 목록에서는 식물마다 애정도와 물주기가 지난 날짜를 한눈에 봅니다.
 
-<img src="docs/images/readme/air-quality-icons.png" alt="대기질 4단계 아이콘: 좋음, 보통, 나쁨, 매우나쁨" width="320">
+<table><tr><td align="center"><img src="apps/mobile/assets/icons/air_good_icon.png" width="40"><br><sub>좋음</sub></td><td align="center"><img src="apps/mobile/assets/icons/air_moderate_icon.png" width="40"><br><sub>보통</sub></td><td align="center"><img src="apps/mobile/assets/icons/air_bad_icon.png" width="40"><br><sub>나쁨</sub></td><td align="center"><img src="apps/mobile/assets/icons/air_veryBad_icon.png" width="40"><br><sub>매우나쁨</sub></td></tr></table>
 
 </td>
 </tr></table>
@@ -263,7 +263,16 @@ flowchart TD
 
 ### 7-2. 도트 캐릭터 생성 파이프라인
 
-<p align="center"><img src="docs/images/readme/slide-character-pipeline.jpg" alt="캐릭터 생성 파이프라인" width="800"></p>
+```mermaid
+flowchart LR
+    A["① 입력 전처리<br/>BiRefNet 배경 제거"] --> B["② 도트 캐릭터 생성<br/>SDXL img2img<br/>+ ControlNet Canny + LoRA"]
+    B --> C["③ 후처리<br/>ISNet 배경 제거<br/>OpenCV 표정 제거"]
+    C --> D["④ 후보 3개<br/>상태별 표정 레이어 합성"]
+```
+
+| 303쌍 | 약 3분 40초 | GPU 1장 |
+| :-: | :-: | :-: |
+| 직접 제작한 LoRA 학습 데이터<br/>(식물 사진 + 대응 캐릭터 이미지) | 후보 3개 생성 시간<br/>(약 30분에서 단축) | RTX 3060 12GB에서<br/>이미지 생성과 Qwen 추론을 순차 실행 |
 
 | 단계 | 구현 |
 | --- | --- |
@@ -279,8 +288,6 @@ flowchart TD
 
 ### 7-3. 페르소나 대화 — 프롬프트 설계와 응답 보정
 
-<p align="center"><img src="docs/images/readme/slide-persona-prompt.jpg" alt="페르소나 프롬프트 구조" width="800"></p>
-
 시스템 프롬프트를 세 계층으로 구성했습니다.
 
 | 계층 | 내용 |
@@ -288,6 +295,19 @@ flowchart TD
 | 공통 프롬프트 | 최우선 규칙(반말 유지 · 1~2문장 · 제공된 수치 임의 변경 금지), 역할, 대화 원칙, 상상 표현과 사실 정보 구분 |
 | 페르소나별 프롬프트 | 성격 · 관심사 · 말투 · 행동 원칙 + few-shot 대화 예시 6~10쌍 (어미만 다른 캐릭터가 되지 않도록) |
 | 상황 정보 (동적 주입) | 식물 이름 · 종, 날씨 · 대기질 **범주**, 물주기까지 남은 일수, 최근 5턴 대화 |
+
+세 계층에 현재 사용자 입력을 더해 **Qwen3.5-9B (4-bit)** 에 넘기면, 캐릭터가 1~2문장으로 답합니다.
+
+<details>
+<summary><b>few-shot 예시 — 성실형</b></summary>
+
+| 사용자 | 캐릭터 |
+| --- | --- |
+| 나 오늘 좀 바빴어. | 고생 많았어!! 그래도 나 돌봐주는 건 챙겨줘. |
+| 잎에 반점이 생겼어. | 지금 정보만으로 원인을 정하긴 어려워. 병해충 탭에서 증상을 하나씩 확인해보자. |
+| 나갈까 말까 고민중이야. | 오늘 날씨면 나가도 괜찮을 것 같아. 다녀와서 물주기만 잊지 마! |
+
+</details>
 
 **틀리면 안 되는 값은 코드가 계산합니다.** 시험 중 모델이 "2일 남음"을 "내일"로 바꾸는 문제가 있어 남은 일수는 서버에서 계산해 그대로 전달하고, 날씨는 수치 대신 `맑음` · `나쁨` 같은 범주만 넘겨 수치를 지어내지 않게 했습니다.
 
