@@ -1,4 +1,4 @@
-<img src="IMG-00" alt="LeafLog 대표 캐릭터" width="112">
+<img src="docs/images/readme/character.png" alt="LeafLog 대표 캐릭터" width="112">
 
 # 🌱 LeafLog | 초보 식집사를 위한 AI 반려식물 관리 앱
 
@@ -15,9 +15,9 @@
 
 <!-- IMG-01: 시연 영상. GitHub 웹 편집기에서 MP4를 이 줄 자리에 끌어다 놓으면 링크가 생깁니다. -->
 
-| 정원 홈 | 캐릭터 후보 선택 | 페르소나 대화 | 병해충 상담 |
+| 정원 | 쓰다듬기 · 애정도 | 페르소나 대화 | 병해충 상담 근거 |
 | :-: | :-: | :-: | :-: |
-| <img src="IMG-02a" width="200"> | <img src="IMG-02b" width="200"> | <img src="IMG-02c" width="200"> | <img src="IMG-02d" width="200"> |
+| <img src="docs/images/readme/garden-list.jpg" width="200"> | <img src="docs/images/readme/pet-affection-up.jpg" width="200"> | <img src="docs/images/readme/persona-chat.jpg" width="200"> | <img src="docs/images/readme/consult-rag-result.jpg" width="200"> |
 
 ---
 
@@ -83,7 +83,7 @@
 ### ① 식물 등록 — 이름을 몰라도 사진 한 장으로
 
 <table><tr>
-<td width="400" align="center"><img src="IMG-03a" width="180"> <img src="IMG-03b" width="180"></td>
+<td width="400" align="center"><img src="docs/images/readme/register-search-result.jpg" width="180"> <img src="docs/images/readme/register-confirm.jpg" width="180"></td>
 <td>
 
 - 이름으로 검색하거나, 종을 모르면 사진을 올려 **PlantNet**으로 종 후보를 받습니다.
@@ -95,56 +95,52 @@
 
 ### ② 도트 캐릭터 생성 — 내 식물을 닮은 후보 3개
 
-| 원본 사진 | 후보 1 | 후보 2 | 후보 3 |
-| :-: | :-: | :-: | :-: |
-| <img src="IMG-04a" width="180"> | <img src="IMG-04b" width="180"> | <img src="IMG-04c" width="180"> | <img src="IMG-04d" width="180"> |
-
 <table><tr>
-<td width="250" align="center"><img src="IMG-05" width="220"></td>
+<td width="440" align="center"><img src="docs/images/readme/register-character-candidates.jpg" width="420"></td>
 <td>
 
 - **SDXL + ControlNet Canny + LoRA**로 사진 속 잎과 화분의 윤곽을 유지한 도트 캐릭터를 만듭니다.
 - 후보 3개 중 하나를 고르고 이름을 붙이면 정원에 들어옵니다.
-- 생성 중 앱을 닫아도 정원의 진행 카드나 완료 알림에서 **이어서 등록**할 수 있습니다.
+- 생성은 약 3분 40초가 걸리며, 그동안 다른 화면을 쓸 수 있습니다. 앱을 닫아도 정원의 진행 카드나 완료 알림에서 **이어서 등록**할 수 있습니다.
 
 </td>
 </tr></table>
 
 ### ③ 정원 홈 — 오늘 돌볼 식물이 먼저
 
+<p align="center"><img src="docs/images/readme/home-weather.jpg" alt="날씨에 따라 바뀌는 정원 배경: 맑음, 흐림, 비, 눈" width="720"></p>
+<p align="center"><sub>실시간 날씨에 따른 정원 배경 — 맑음 · 흐림 · 비 · 눈</sub></p>
+
 <table><tr>
-<td width="250" align="center"><img src="IMG-06" width="220"></td>
+<td width="250" align="center"><img src="docs/images/readme/garden-list.jpg" width="220"></td>
 <td>
 
 - 사용자 지역의 **실시간 날씨에 따라 정원 배경**이 바뀌고, **대기질 4단계는 도트 화분 아이콘**으로 표시합니다 (기상청 · 에어코리아, 15분 캐시).
 - 캐릭터는 정원을 돌아다니며 거리에 따라 크기가 달라져 원근감을 줍니다. **물이 필요한 식물과 즐겨찾는 식물**을 앞쪽에 배치합니다.
+- 정원 목록에서는 식물마다 애정도와 물주기가 지난 날짜를 한눈에 봅니다.
+
+<img src="docs/images/readme/air-quality-icons.png" alt="대기질 4단계 아이콘: 좋음, 보통, 나쁨, 매우나쁨" width="320">
 
 </td>
 </tr></table>
 
-| 맑음 | 흐림 | 비 | 눈 |
-| :-: | :-: | :-: | :-: |
-| <img src="apps/mobile/assets/images/home-bg.png" width="140"> | <img src="apps/mobile/assets/images/home-bg-cloudy.png" width="140"> | <img src="apps/mobile/assets/images/home-bg-rain.png" width="140"> | <img src="apps/mobile/assets/images/home-bg-snow.png" width="140"> |
-
-| 좋음 | 보통 | 나쁨 | 매우나쁨 |
-| :-: | :-: | :-: | :-: |
-| <img src="apps/mobile/assets/icons/air_good_icon.png" width="48"> | <img src="apps/mobile/assets/icons/air_moderate_icon.png" width="48"> | <img src="apps/mobile/assets/icons/air_bad_icon.png" width="48"> | <img src="apps/mobile/assets/icons/air_veryBad_icon.png" width="48"> |
-
 ### ④ 돌봄 기록 — 물주기부터 성장 일지까지
 
-| 개체 상세 · 애정도 | 캘린더 · 성장 일지 | 센서 데이터 |
+| 물주기 | 쓰다듬기 · 애정도 | 애정도 보상 · 꾸미기 |
 | :-: | :-: | :-: |
-| <img src="IMG-07" width="220"> | <img src="IMG-08" width="220"> | <img src="IMG-09" width="220"> |
+| <img src="docs/images/readme/care-watering.jpg" width="220"> | <img src="docs/images/readme/care-affection-full.jpg" width="220"> | <img src="docs/images/readme/care-decorate.jpg" width="220"> |
+| **캘린더 · 성장 일지** | **센서 데이터** | **돌보기 정보** |
+| <img src="docs/images/readme/care-calendar.jpg" width="220"> | <img src="docs/images/readme/care-sensor.jpg" width="220"> | <img src="docs/images/readme/care-info.jpg" width="220"> |
 
 - 물주기 주기와 알림, 물주기·영양제·분갈이 기록, 사진 기반 **성장 일지**를 캘린더로 관리합니다.
 - 캐릭터를 **쓰다듬으면 표정이 바뀌고 애정도가 오르며**, 단계에 따라 배경과 꾸미기 아이템이 열립니다.
-- **센서 데이터 탭**에서 기온·습도·대기질과 **토양 수분 센서(ESP32-S3)** 값을 일/주/월 그래프로 보고, 종별 적정 범위를 벗어나면 `추워요` · `건조해요` 같은 태그로 요약합니다.
+- **센서 데이터 탭**에서 기온·습도·대기질과 **토양 수분 센서(ESP32-S3)** 값을 일/주/월 그래프로 보고, 종별 적정 범위를 벗어나면 `추워요` · `목말라요` 같은 태그로 요약합니다.
 - 종별 물주기·광량·온도 가이드, 반려동물 독성 정보, 튜토리얼, 식물이 죽었을 때 기록을 남기는 **추모정원**도 제공합니다.
 
 ### ⑤ 페르소나 대화 — 내 식물의 성격으로 말하는 캐릭터
 
 <table><tr>
-<td width="400" align="center"><img src="IMG-10" width="180"> <img src="IMG-11" width="180"></td>
+<td width="250" align="center"><img src="docs/images/readme/persona-chat.jpg" width="220"></td>
 <td>
 
 - **햇살형 · 새침형 · 느긋형 · 소심형 · 현자형 · 장난꾸러기형 · 성실형 · 몽상가형** 중 하나를 고릅니다.
@@ -154,14 +150,20 @@
 </td>
 </tr></table>
 
+같은 캐릭터라도 고른 성격에 따라 첫 대사가 달라집니다.
+
+| 햇살형 | 새침형 | 소심형 | 현자형 |
+| :-: | :-: | :-: | :-: |
+| <img src="docs/images/readme/persona-sunny.jpg" width="180"> | <img src="docs/images/readme/persona-tsundere.jpg" width="180"> | <img src="docs/images/readme/persona-timid.jpg" width="180"> | <img src="docs/images/readme/persona-sage.jpg" width="180"> |
+
 ### ⑥ 병해충 상담 — 답변의 근거를 직접 확인
 
 <table><tr>
-<td width="400" align="center"><img src="IMG-12" width="180"> <img src="IMG-13" width="180"></td>
+<td width="400" align="center"><img src="docs/images/readme/consult-input.jpg" width="180"> <img src="docs/images/readme/consult-rag-result.jpg" width="180"></td>
 <td>
 
-- 잎 사진과 질문을 보내면 **유사한 병해충 사례를 검색(Visual RAG)** 해 가능한 원인 2~3가지와 확인할 점, 조치를 안내합니다.
-- **근거 토글**을 열면 AI가 참고한 사례의 사진 · 종 · 부위 · 원인 · 유사도를 내 사진과 비교할 수 있습니다.
+- 잎 사진과 질문을 보내고 증상 부위를 고르면, **유사한 병해충 사례를 검색(Visual RAG)** 해 가능한 원인 2~3가지와 확인할 점, 조치를 안내합니다.
+- 답변 아래 **RAG 검색 결과**에서 AI가 참고한 사례의 사진 · 종 · 부위 · 증상 · 원인 · 유사도를 내 사진과 비교할 수 있습니다.
 - 상담 기록은 저장되어 나중에 다시 열어볼 수 있습니다.
 
 </td>
@@ -261,7 +263,7 @@ flowchart TD
 
 ### 7-2. 도트 캐릭터 생성 파이프라인
 
-<p align="center"><img src="IMG-14" alt="캐릭터 생성 파이프라인" width="800"></p>
+<p align="center"><img src="docs/images/readme/slide-character-pipeline.jpg" alt="캐릭터 생성 파이프라인" width="800"></p>
 
 | 단계 | 구현 |
 | --- | --- |
@@ -277,9 +279,7 @@ flowchart TD
 
 ### 7-3. 페르소나 대화 — 프롬프트 설계와 응답 보정
 
-<!-- IMG-15 (선택): 발표자료 10쪽 '프롬프트 구조' 슬라이드. 넣으려면 이 줄을 아래로 교체
-<p align="center"><img src="IMG-15" alt="페르소나 프롬프트 구조" width="800"></p>
--->
+<p align="center"><img src="docs/images/readme/slide-persona-prompt.jpg" alt="페르소나 프롬프트 구조" width="800"></p>
 
 시스템 프롬프트를 세 계층으로 구성했습니다.
 
@@ -306,15 +306,7 @@ return sanitize(answer)                       # 반말로 보정, 문장이 훼�
 
 ### 7-4. Visual RAG 병해충 상담
 
-<p align="center"><img src="IMG-16" alt="Visual RAG 병해충 상담 흐름" width="800"></p>
-
-```mermaid
-flowchart LR
-    U["사진 + 질문<br/>(+ 증상 부위)"] --> E["CLIP ViT-L/14<br/>768차원 · L2 정규화"]
-    E --> Q["Qdrant 코사인 검색<br/>3단계 우선순위 · 최대 5건"]
-    Q --> L["Qwen3.5-9B<br/>사례 메타데이터 + 날씨 + 종 관리 기준"]
-    L --> R["답변 + 근거 토글"]
-```
+<p align="center"><img src="docs/images/readme/diagnosis-rag-flow.png" alt="Visual RAG 병해충 상담 흐름" width="700"></p>
 
 **검색 순서** — 유사도 컷오프(실내식물 0.75, 농작물 0.80) 미만은 제외하고 아래 순서로 최대 5건을 채웁니다. 각 단계 안에서는 사용자가 고른 증상 부위와 같은 사례를 우선합니다.
 
@@ -352,9 +344,7 @@ flowchart LR
 
 [센서 펌웨어](apps/firmware/soil-sensor) · [센서 데이터 화면](apps/mobile/src/screens/SensorDataScreen.jsx)
 
-<!-- IMG-17 (선택): 센서·ESP32 실물 사진. 넣으려면 이 줄을 아래로 교체
-<p align="center"><img src="IMG-17" alt="토양 수분 센서와 ESP32-S3" width="400"></p>
--->
+<p align="center"><img src="docs/images/readme/soil-sensor.jpg" alt="화분에 꽂은 토양 수분 센서" width="360"></p>
 
 ---
 
@@ -478,9 +468,7 @@ API 키(PlantNet · 농사로 · 기상청 · 에어코리아)는 각 `.env`에�
 
 **노지은 · 정소윤 · 최미나**, 「LeafLog: 초보 식집사를 위한 AI 기반 반려식물 관리 애플리케이션」, 숙명여자대학교 공과대학 인공지능공학부 졸업논문, 2026년 10월
 
-<!-- IMG-18 (선택): 졸업 전시 포스터. 넣으려면 이 줄을 아래로 교체
-<p align="center"><img src="IMG-18" alt="LeafLog 졸업 전시 포스터" width="500"></p>
--->
+<p align="center"><img src="docs/images/readme/poster.jpg" alt="LeafLog 졸업 전시 포스터" width="560"></p>
 
 [^1]: 농촌진흥청, 「국민 3명 중 1명 반려식물 키워, 산업 규모 2조 원 추산」, 보도자료, 2025.03.12.
 [^2]: 팜한농, 「식물 병 유발 통합 데이터」, AI-Hub, dataset no. 525, 2022.
