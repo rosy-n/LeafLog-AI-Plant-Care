@@ -82,31 +82,31 @@
 
 ### ① 식물 등록 — 이름을 몰라도 사진 한 장으로
 
-<table><tr>
-<td width="400" align="center"><img src="docs/images/readme/register-search-result.jpg" width="180"> <img src="docs/images/readme/register-confirm.jpg" width="180"></td>
-<td>
+<table>
+<tr><th width="200">종 검색 결과</th><th width="200">종 확인</th><td rowspan="2">
 
 - 이름으로 검색하거나, 종을 모르면 사진을 올려 **PlantNet**으로 종 후보를 받습니다.
 - `떡갈고무나무`처럼 유통명·오타로 검색해도 찾을 수 있도록 **3단계 검색**(부분일치 → pg_trgm 유사도 → 위키백과 표제어)을 적용했습니다.
 - 사진을 올리는 순간 **캐릭터 생성이 백그라운드에서 시작**되고, 사용자는 그동안 이름·물주기 주기 등 정보를 입력합니다.
 
-</td>
-</tr></table>
+</td></tr>
+<tr><td align="center"><img src="docs/images/readme/register-search-result.jpg" width="180"></td><td align="center"><img src="docs/images/readme/register-confirm.jpg" width="180"></td></tr>
+</table>
 
 ### ② 도트 캐릭터 생성 — 내 식물을 닮은 후보 3개
 
-<table><tr>
-<td width="440" align="center"><img src="docs/images/readme/register-character-candidates.png" width="420"></td>
-<td>
+<table>
+<tr><th width="440">사진 등록 → 캐릭터 후보 선택</th><td rowspan="2">
 
 - **SDXL + ControlNet Canny + LoRA**로 사진 속 잎과 화분의 윤곽을 유지한 도트 캐릭터를 만듭니다.
 - 후보 3개 중 하나를 고르고 이름을 붙이면 정원에 들어옵니다.
 - 생성은 약 3분 40초가 걸리며, 그동안 다른 화면을 쓸 수 있습니다. 앱을 닫아도 정원의 진행 카드나 완료 알림에서 **이어서 등록**할 수 있습니다.
 
-</td>
-</tr></table>
+</td></tr>
+<tr><td align="center"><img src="docs/images/readme/register-character-candidates.png" width="420"></td></tr>
+</table>
 
-### ③ 정원 홈 — 오늘 돌볼 식물이 먼저
+### ③ 홈 화면 — 오늘 돌볼 식물이 먼저
 
 실시간 날씨에 따라 홈 배경이 바뀝니다.
 
@@ -114,9 +114,8 @@
 | :-: | :-: | :-: | :-: |
 | <img src="docs/images/readme/weather-sunny.jpg" width="180"> | <img src="docs/images/readme/weather-cloudy.jpg" width="180"> | <img src="docs/images/readme/weather-rain.jpg" width="180"> | <img src="docs/images/readme/weather-snow.jpg" width="180"> |
 
-<table><tr>
-<td width="250" align="center"><img src="docs/images/readme/garden-list.jpg" width="220"></td>
-<td>
+<table>
+<tr><th width="250">정원</th><td rowspan="2">
 
 - 사용자 지역의 **실시간 날씨에 따라 홈 배경**이 바뀌고, **대기질 4단계는 도트 화분 아이콘**으로 표시합니다 (기상청 · 에어코리아, 15분 캐시).
 - 캐릭터는 정원을 돌아다니며 거리에 따라 크기가 달라져 원근감을 줍니다. **물이 필요한 식물과 즐겨찾는 식물**을 앞쪽에 배치합니다.
@@ -124,8 +123,9 @@
 
 <table><tr><td align="center"><img src="apps/mobile/assets/icons/air_good_icon.png" width="40"><br><sub>좋음</sub></td><td align="center"><img src="apps/mobile/assets/icons/air_moderate_icon.png" width="40"><br><sub>보통</sub></td><td align="center"><img src="apps/mobile/assets/icons/air_bad_icon.png" width="40"><br><sub>나쁨</sub></td><td align="center"><img src="apps/mobile/assets/icons/air_veryBad_icon.png" width="40"><br><sub>매우나쁨</sub></td></tr></table>
 
-</td>
-</tr></table>
+</td></tr>
+<tr><td align="center"><img src="docs/images/readme/garden-list.jpg" width="220"></td></tr>
+</table>
 
 ### ④ 돌봄 기록 — 물주기부터 성장 일지까지
 
@@ -159,16 +159,16 @@
 
 ### ⑥ 병해충 상담 — 답변의 근거를 직접 확인
 
-<table><tr>
-<td width="400" align="center"><img src="docs/images/readme/consult-answer.jpg" width="180"> <img src="docs/images/readme/consult-rag-result.jpg" width="180"></td>
-<td>
+<table>
+<tr><th width="200">상담 답변</th><th width="200">RAG 근거</th><td rowspan="2">
 
 - 잎 사진과 질문을 보내고 증상 부위를 고르면, **유사한 병해충 사례를 검색(Visual RAG)** 해 가능한 원인 2~3가지와 확인할 점, 조치를 안내합니다.
 - 답변 아래 **RAG 검색 결과**에서 AI가 참고한 사례의 사진 · 종 · 부위 · 증상 · 원인 · 유사도를 내 사진과 비교할 수 있습니다.
 - 상담 기록은 저장되어 나중에 다시 열어볼 수 있습니다.
 
-</td>
-</tr></table>
+</td></tr>
+<tr><td align="center"><img src="docs/images/readme/consult-answer.jpg" width="180"></td><td align="center"><img src="docs/images/readme/consult-rag-result.jpg" width="180"></td></tr>
+</table>
 
 ---
 
